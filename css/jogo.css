@@ -70,3 +70,4 @@ body:has(#toques:not([hidden])) #empurra{left:auto;margin:0;right:calc(14px + va
 #hud:has(#salto:not([hidden])) #grito{top:34%;font-size:clamp(38px,5.4vw,64px)}
 @media(max-height:520px){.onde>span,.quem>span{display:none}#menu .leve{font-size:17px;min-height:40px;padding:6px}#hud:has(#salto:not([hidden])) #grito{top:44%}}
 @media(prefers-reduced-motion:reduce){.cgCena *{animation:none!important}#grito{animation:none}}
+versao-tito:empty{display:none}.nota:has(versao-tito:empty){display:none}@media(max-height:520px){.nota:has(versao-tito){display:none}}

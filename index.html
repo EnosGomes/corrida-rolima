@@ -38,7 +38,7 @@
   <div><h1><span>Corrida de</span>Rolimã</h1></div>
   <div class="onde"><span>Qual ladeira?</span><div id="ladeiras"></div><p id="sobre" class="nota"></p></div>
   <div class="quem"><span>Quem desce?</span><div><button type="button" id="ante" aria-label="Piloto anterior">&#9664;</button><b id="nome" aria-live="polite">Caju</b><button type="button" id="prox" aria-label="Próximo piloto">&#9654;</button></div></div>
-  <div class="lista"><button type="button" class="forte" id="joga">Descer a ladeira</button><div class="par"><button type="button" class="leve bSom">Desligar o som</button><a class="bt leve" href="https://enosgomes.github.io/tito-games/">Mais jogos</a></div></div>
+  <div class="lista"><button type="button" class="forte" id="joga">Descer a ladeira</button><div class="par"><button type="button" class="leve bSom">Desligar o som</button><a class="bt leve" href="https://enosgomes.github.io/tito-games/">Mais jogos</a></div><p class="nota"><versao-tito jogo="corrida-rolima"></versao-tito></p></div>
 </main>
 <section id="pausa" class="painel" hidden aria-label="Pausa">
   <h2>Pausa</h2>
@@ -58,5 +58,6 @@ const carga = (p, t, zera) => { cheio = zera ? 0 : Math.max(cheio, p); $('cgBarr
 const dicas = ['Deitado corre mais, sentado vira melhor.', 'Freie virando para derrapar. Solte e ganhe embalo.', 'Passe raspando no perigo e ganhe velocidade.', 'Empurre no ritmo dos passos na largada.', 'Entre inteiro na rampa: com uma roda para fora, o carrinho gira no ar.', 'Voou torto? Vire para o lado contrário antes de pousar.', 'Guarde o osso para os cachorros.', 'Na lombada, sente. Deitado, balança.', 'Na calçada o carrinho perde velocidade.', 'Derrapar demais acaba em tombo.']; $('cgDica').textContent = dicas[Math.random() * dicas.length | 0];
 try { carga(.06); const { abre } = await import('./js/jogo.js'); await abre(carga); } catch (e) { console.error(e); $('cgTexto').textContent = 'O jogo não abriu. Confira a internet e tente de novo.'; $('cgErro').hidden = false; }
 </script>
+<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>
 </body>
 </html>
