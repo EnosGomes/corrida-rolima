@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Corrida de rolimã</title>
+<meta name="claude:search" content="Corrida de rolimã, jogo 3D de descer ladeira em carrinho de madeira com rodas de rolimã, numa rua brasileira dos anos 90 com calçadas, casas coloridas, pipas e crianças torcendo. A pessoa empurra na largada, deita para correr, freia com o chinelo, derrapa nas curvas e cai de um jeito engraçado, com curativo e sujeira. Tem a Ladeira do bairro, fácil, e a Praça Gonçalves Dias, média, inspirada no Largo dos Amores de São Luís do Maranhão, com palmeiras, igreja, sobrados de azulejo, vista do mar e três cachorros que correm atrás. Mostra distância e tempo dos saltos, com recordes. Joga com teclado, controle ou toque. Também chamado de carrinho de rolimã ou carrinho de lomba.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/jogo.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body data-fase="carrega">
+<canvas id="tela" tabindex="-1" aria-label="Ladeira em 3D com uma criança no carrinho de rolimã"></canvas>
+
+<div id="carregando" role="status">
+  <p class="cgNome">Corrida de rolimã</p>
+  <div class="cgCena" aria-hidden="true"><svg viewBox="0 0 620 250"><path d="M-300 60 310 214l40-10 30 24 700 176v300H-300z" fill="#6b625d"/><path d="M-300 60 310 214l40-10 30 24 700 176" fill="none" stroke="#2a1a14" stroke-width="7"/><g class="cgCar" stroke="#2a1a14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(232 138) rotate(14)"><g class="cgPoe" fill="#ffe2b4" stroke="none"><circle cx="-14" cy="44" r="12"/><circle cx="-34" cy="36" r="8"/></g><path d="M-4 26h132v11H-4z" fill="#c08a4e"/><path d="M-4 6h12v22H-4z" fill="#d8352a"/><path d="M34 24q-6-34 6-48 24-8 32 8l-6 22 30-2 26 18-6 8-32-8z" fill="#2f7fc4"/><path d="M38 22q-6-32 4-46 24-8 30 8l-8 34z" fill="#ffcf3a"/><path d="m64-10 42 20" stroke-width="19"/><path d="m64-10 42 20" stroke="#c98a5b" stroke-width="9"/><circle cx="58" cy="-46" r="25" fill="#c98a5b"/><path d="M32-48q2-28 28-28 24 2 26 26z" fill="#dfe3e6"/><path d="M34-52H8" stroke-width="8"/><circle cx="70" cy="-42" r="2.6" fill="#2a1a14" stroke="none"/><path d="M64-32q8 6 15-1" fill="none" stroke-width="4"/><path d="m106 10 12 18" stroke-width="4"/><g class="cgRoda"><circle cx="14" cy="42" r="11" fill="#dfe3e6"/><path d="M14 33v18M5 42h18" stroke-width="3"/></g><g class="cgRoda"><circle cx="114" cy="42" r="11" fill="#dfe3e6"/><path d="M114 33v18M105 42h18" stroke-width="3"/></g></g></g></svg></div>
+  <p id="cgTexto">Pegando o carrinho...</p>
+  <div class="cgTrilho" aria-hidden="true"><i id="cgBarra"></i><div id="cgAnda"><svg viewBox="0 0 48 30"><g stroke="#2a1a14" stroke-width="3" stroke-linejoin="round"><path d="M2 17h42v5H2z" fill="#c08a4e"/><path d="M12 16q-2-12 4-14 9-1 9 6l12 4-2 4z" fill="#d8352a"/><circle cx="10" cy="25" r="4" fill="#dfe3e6"/><circle cx="36" cy="25" r="4" fill="#dfe3e6"/></g></svg></div><svg class="cgFim" viewBox="0 0 34 52"><path d="M4 2v50" stroke="#2a1a14" stroke-width="4"/><path d="M6 3h26v20H6z" fill="#fff3d6" stroke="#2a1a14" stroke-width="3"/><path d="M6 3h9v7H6zM24 3h8v7h-8zM15 10h9v7h-9z" fill="#2a1a14"/></svg></div>
+  <p id="cgDica">Deitado corre mais, sentado vira melhor.</p>
+  <div id="cgErro" hidden><button type="button" onclick="location.reload()">Tentar de novo</button><a class="bt" href="https://enosgomes.github.io/tito-games/">Mais jogos no Tito Games</a></div>
+</div>
+
+<div id="hud" hidden>
+  <div id="topo"><b id="tempo">0:00,00</b><div id="trilha"><i id="andou"></i><i id="eu"></i></div></div>
+  <div id="equi"><div>Equilíbrio <i><b id="bal"></b></i></div><div><svg viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="4" width="24" height="10" rx="5" fill="#efc79a"/><rect x="9" y="4" width="8" height="10" fill="#fff"/></svg><span>Tombos <b id="curativos">0</b></span></div></div>
+  <div id="botoes"><button type="button" id="bCam" aria-label="Trocar a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" id="bPausa" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
+  <div id="item" hidden><svg viewBox="0 0 24 24" stroke="#2a1a14" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"></svg><span></span></div>
+  <div id="salto" hidden><b id="sM">0 m</b><span id="sT"></span><em id="sR"></em></div>
+  <div id="balao" hidden></div>
+  <div id="grito" hidden></div>
+  <div id="empurra" hidden><p>Empurre quando o pé acender</p><div id="pe"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="42"/><path d="M36 74c-9-1-9-13-6-22s-1-13 0-21 8-11 15-8 9 11 7 20-1 12-2 19-6 13-14 12z"/><circle cx="58" cy="22" r="4.5" style="fill:#fff3d6"/><circle cx="64" cy="29" r="3.6" style="fill:#fff3d6"/></svg><i id="aro"></i></div></div>
+  <div id="rapido"><div id="der" aria-hidden="true"></div><b id="vel">0</b><small>km/h</small></div>
+</div>
+<div id="ajuda" hidden></div>
+<div id="toques" hidden><div id="volante"><div id="base"><i id="pino"></i></div></div><div class="bts"><button type="button" data-toque="freia">Frear</button><button type="button" data-toque="deita" class="d">Deitar</button></div><button type="button" class="e" data-toque="empurra">Empurrar</button><button type="button" class="i" id="bItem" data-toque="empurra" hidden>Usar item</button></div>
+
+<main id="menu" class="painel" hidden>
+  <div><h1><span>Corrida de</span>Rolimã</h1></div>
+  <div class="onde"><span>Qual ladeira?</span><div id="ladeiras"></div><p id="sobre" class="nota"></p></div>
+  <div class="quem"><span>Quem desce?</span><div><button type="button" id="ante" aria-label="Piloto anterior">&#9664;</button><b id="nome" aria-live="polite">Caju</b><button type="button" id="prox" aria-label="Próximo piloto">&#9654;</button></div></div>
+  <div class="lista"><button type="button" class="forte" id="joga">Descer a ladeira</button><div class="par"><button type="button" class="leve bSom">Desligar o som</button><a class="bt leve" href="https://enosgomes.github.io/tito-games/">Mais jogos</a></div></div>
+</main>
+<section id="pausa" class="painel" hidden aria-label="Pausa">
+  <h2>Pausa</h2>
+  <div class="lista"><button type="button" class="forte" id="continua">Continuar</button><div class="par"><button type="button" id="recomeca">Recomeçar</button><button type="button" class="bSom">Desligar o som</button></div></div>
+  <div class="onde"><span>Som do rolimã</span><div id="jeitos" class="tres"></div></div>
+  <details><summary>Regular a direção</summary><div id="ajustes"></div><div class="par"><button type="button" class="leve" id="ajPadrao">Voltar ao padrão</button><button type="button" class="leve" id="ajCopia">Copiar meus valores</button></div><p id="ajDiz" class="nota"></p></details>
+  <button type="button" class="leve" id="sai">Sair para o menu</button>
+</section>
+<section id="fim" class="painel" hidden aria-label="Resultado">
+  <div><p id="fimOnde" class="nota"></p><h2 id="fimT">Chegou!</h2></div><div><b id="rTempo">0:00,00</b><p id="rRec"></p></div>
+  <dl class="nums"><div><dt>Maior velocidade</dt><dd id="rVel">0</dd></div><div><dt>Tombos</dt><dd id="rTom">0</dd></div><div><dt>Por um triz</dt><dd id="rTriz">0</dd></div><div><dt>Maior derrapagem</dt><dd id="rDer">0</dd></div><div><dt>Maior salto</dt><dd id="rSal">0</dd></div><div><dt>Maior tempo no ar</dt><dd id="rAr">0</dd></div></dl><p id="rSalRec"></p>
+  <div class="lista"><button type="button" class="forte" id="denovo">Descer de novo</button><div class="par"><button type="button" id="menuFim">Trocar o piloto</button><a class="bt" href="https://enosgomes.github.io/tito-games/">Mais jogos</a></div></div>
+</section>
+<script type="module">
+const $ = i => document.getElementById(i); let cheio = 0;
+const carga = (p, t, zera) => { cheio = zera ? 0 : Math.max(cheio, p); $('cgBarra').style.transform = `scaleX(${cheio})`; $('cgAnda').style.transform = `translateX(${cheio * 100}%)`; if (t) $('cgTexto').textContent = t; };
+const dicas = ['Deitado corre mais, sentado vira melhor.', 'Freie virando para derrapar. Solte e ganhe embalo.', 'Passe raspando no perigo e ganhe velocidade.', 'Empurre no ritmo dos passos na largada.', 'Entre inteiro na rampa: com uma roda para fora, o carrinho gira no ar.', 'Voou torto? Vire para o lado contrário antes de pousar.', 'Guarde o osso para os cachorros.', 'Na lombada, sente. Deitado, balança.', 'Na calçada o carrinho perde velocidade.', 'Derrapar demais acaba em tombo.']; $('cgDica').textContent = dicas[Math.random() * dicas.length | 0];
+try { carga(.06); const { abre } = await import('./js/jogo.js'); await abre(carga); } catch (e) { console.error(e); $('cgTexto').textContent = 'O jogo não abriu. Confira a internet e tente de novo.'; $('cgErro').hidden = false; }
+</script>
+</body>
+</html>
